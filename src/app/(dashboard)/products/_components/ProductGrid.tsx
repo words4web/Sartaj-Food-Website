@@ -14,13 +14,15 @@ export function ProductGrid({
   isFetchingNextPage,
   hasNextPage,
   bottomLoadRef,
+  isRtcMode = false,
 }: ProductGridProps) {
   const t = useTranslations();
+  const columnsClass = isRtcMode
+    ? "grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-6"
+    : "grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4 md:gap-6";
+
   return isProductsLoading ? (
-    <ProductGridSkeleton
-      count={16}
-      columnsClass="grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4 md:gap-6"
-    />
+    <ProductGridSkeleton count={16} columnsClass={columnsClass} />
   ) : productsError ? (
     <CommonError onRetry={refetchProducts} message="Could not load products for this category." />
   ) : products?.length === 0 ? (
@@ -29,7 +31,7 @@ export function ProductGrid({
     </div>
   ) : (
     <div className="space-y-8">
-      <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4 md:gap-6">
+      <div className={`grid ${columnsClass}`}>
         {products?.map((product, index) => {
           const isTriggerIndex = index === Math.max(0, products?.length - 16);
           return (
@@ -46,10 +48,7 @@ export function ProductGrid({
 
       {isFetchingNextPage && (
         <div className="mt-6">
-          <ProductGridSkeleton
-            count={4}
-            columnsClass="grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4 md:gap-6"
-          />
+          <ProductGridSkeleton count={4} columnsClass={columnsClass} />
         </div>
       )}
 

@@ -12,8 +12,10 @@ import { HeaderActions } from "./HeaderActions";
 import { CategoryMarqueeStrip } from "./CategoryMarqueeStrip";
 import { SearchBar } from "./SearchBar";
 import { useTranslations } from "next-intl";
+import { useStore } from "@/hooks/useStore";
 
 export function Header() {
+  const { isRtc } = useStore();
   const { isAuthenticated } = useAuth();
   useGetProfile(isAuthenticated);
   useGetCart(isAuthenticated);
@@ -55,7 +57,7 @@ export function Header() {
             <HeaderActions />
           </div>
         </div>
-        <CategoryMarqueeStrip />
+        {!isRtc && <CategoryMarqueeStrip />}
       </header>
     </>
   );
