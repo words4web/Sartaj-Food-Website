@@ -12,6 +12,8 @@ import { PRODUCT_BADGES } from "@/constants/product.constants";
 import { Testimonials } from "@/components/home/Testimonials";
 import { StoreLocation } from "@/components/home/StoreLocation";
 import { InstagramShowcase } from "@/components/home/InstagramShowcase";
+import { RtcCookingGuide } from "@/components/home/RtcCookingGuide";
+import { RtcMealOccasions } from "@/components/home/RtcMealOccasions";
 import { useStore } from "@/hooks/useStore";
 
 export function ThemedProductZone() {
@@ -50,6 +52,8 @@ export function ThemedProductZone() {
         <ProductSection title="New Arrivals" badge={PRODUCT_BADGES.NEW_ARRIVAL} />
         <ProductSection title="Featured Products" badge={PRODUCT_BADGES.FEATURED} />
         <ProductSection title="Hot Products" badge={PRODUCT_BADGES.HOT} />
+        {isRtc && <RtcCookingGuide />}
+        {isRtc && <RtcMealOccasions />}
         {!isRtc && <ManufacturersGrid />}
         <InstagramShowcase />
         <PromoBanner />

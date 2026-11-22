@@ -26,9 +26,13 @@ export function OffersSection() {
 
   const skeletonCount = useCachedSkeletonCount(
     "sartaj_products_count_offers",
-    productsToRender?.length,
+    discountedProducts ? productsToRender.length : undefined,
     4,
   );
+
+  if (skeletonCount === 0 && (isLoading || (!isError && productsToRender.length === 0))) {
+    return null;
+  }
 
   if (!isLoading && !isError && productsToRender?.length === 0) {
     return null;
