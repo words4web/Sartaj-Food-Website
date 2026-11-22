@@ -12,8 +12,10 @@ import { PRODUCT_BADGES } from "@/constants/product.constants";
 import { Testimonials } from "@/components/home/Testimonials";
 import { StoreLocation } from "@/components/home/StoreLocation";
 import { InstagramShowcase } from "@/components/home/InstagramShowcase";
+import { useStore } from "@/hooks/useStore";
 
 export function ThemedProductZone() {
+  const { isRtc } = useStore();
   const currentTheme = useSelector((state: RootState) => state.locale.theme);
 
   // Theme-specific ambient gradient tint over this zone
@@ -48,10 +50,10 @@ export function ThemedProductZone() {
         <ProductSection title="New Arrivals" badge={PRODUCT_BADGES.NEW_ARRIVAL} />
         <ProductSection title="Featured Products" badge={PRODUCT_BADGES.FEATURED} />
         <ProductSection title="Hot Products" badge={PRODUCT_BADGES.HOT} />
-        <ManufacturersGrid />
+        {!isRtc && <ManufacturersGrid />}
         <InstagramShowcase />
         <PromoBanner />
-        <CategoriesGrid />
+        {!isRtc && <CategoriesGrid />}
         <TrustSignals />
         <Testimonials />
         <StoreLocation />
