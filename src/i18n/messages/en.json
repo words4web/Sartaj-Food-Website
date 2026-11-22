@@ -222,6 +222,26 @@
       "occ4Title": "Weekend Feasts & Biryani",
       "occ4Sub": "Special gatherings & celebrations",
       "occ4Desc": "Authentic dum biryani mixes, festive gravies, and fragrant feast bases."
+    },
+    "rtcHero": {
+      "badge": "Dedicated Ready To Cook Storefront",
+      "title": "Authentic Indian Meals in",
+      "minutesHighlight": "10 Minutes",
+      "desc": "Chef-crafted simmer gravies, biryani bases, and instant traditional mixes. Savor restaurant-quality Indian dining at home in Japan without chopping or hours of prep.",
+      "cta": "Explore RTC Delights",
+      "stepCooking": "3-Step Cooking",
+      "authentic": "100% Authentic",
+      "japanDelivery": "Japan Delivery",
+      "collectionTitle": "Curated RTC Collection",
+      "collectionDesc": "Freshly packed curries, biryanis & mixes ready to savor.",
+      "signatureDishes": "Chef's Special",
+      "cookTime": "5-15 Min Cook"
+    },
+    "rtcShowcase": {
+      "tag": "Full Ready To Cook Menu",
+      "title": "Ready-to-Cook Delicacies",
+      "subtitle": "Authentic Indian dishes ready in 10 minutes with restaurant-quality taste.",
+      "viewCatalog": "View Catalog"
     }
   },
   "products": {

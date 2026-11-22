@@ -11,7 +11,6 @@ export function RtcCookingGuide() {
   const steps = [
     {
       step: "01",
-      badge: t("step1Badge"),
       title: t("step1Title"),
       subtitle: t("step1Sub"),
       desc: t("step1Desc"),
@@ -20,7 +19,6 @@ export function RtcCookingGuide() {
     },
     {
       step: "02",
-      badge: t("step2Badge"),
       title: t("step2Title"),
       subtitle: t("step2Sub"),
       desc: t("step2Desc"),
@@ -29,7 +27,6 @@ export function RtcCookingGuide() {
     },
     {
       step: "03",
-      badge: t("step3Badge"),
       title: t("step3Title"),
       subtitle: t("step3Sub"),
       desc: t("step3Desc"),
@@ -63,18 +60,14 @@ export function RtcCookingGuide() {
               >
                 <div>
                   <div className="flex items-center justify-between mb-4 sm:mb-5">
-                    <span className="text-2xl sm:text-3xl font-black text-muted-foreground/30 tracking-tight group-hover:text-primary/40 transition-colors">
+                    <span className="text-3xl sm:text-4xl font-black text-muted-foreground/30 tracking-tight group-hover:text-primary/40 transition-colors">
                       {s.step}
                     </span>
-                    <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-secondary text-muted-foreground">
-                      {s.badge}
-                    </span>
-                  </div>
-
-                  <div
-                    className={`h-11 w-11 sm:h-12 sm:w-12 rounded-xl flex items-center justify-center border mb-3 sm:mb-4 transition-transform group-hover:scale-105 duration-200 ${s.iconBg}`}
-                  >
-                    <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
+                    <div
+                      className={`h-11 w-11 sm:h-12 sm:w-12 rounded-xl flex items-center justify-center border transition-transform group-hover:scale-105 duration-200 ${s.iconBg}`}
+                    >
+                      <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
+                    </div>
                   </div>
 
                   <h3 className="text-base sm:text-lg font-bold text-foreground mb-1 group-hover:text-primary transition-colors">

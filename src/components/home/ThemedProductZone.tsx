@@ -14,6 +14,8 @@ import { StoreLocation } from "@/components/home/StoreLocation";
 import { InstagramShowcase } from "@/components/home/InstagramShowcase";
 import { RtcCookingGuide } from "@/components/home/RtcCookingGuide";
 import { RtcMealOccasions } from "@/components/home/RtcMealOccasions";
+import { RtcProductShowcase } from "@/components/home/RtcProductShowcase";
+import { RtcHeroBanner } from "@/components/home/RtcHeroBanner";
 import { useStore } from "@/hooks/useStore";
 
 export function ThemedProductZone() {
@@ -48,13 +50,26 @@ export function ThemedProductZone() {
       )}
 
       <div className="relative max-w-7xl mx-auto px-2 sm:px-4">
-        <OffersSection />
-        <ProductSection title="New Arrivals" badge={PRODUCT_BADGES.NEW_ARRIVAL} />
-        <ProductSection title="Featured Products" badge={PRODUCT_BADGES.FEATURED} />
-        <ProductSection title="Hot Products" badge={PRODUCT_BADGES.HOT} />
-        {isRtc && <RtcCookingGuide />}
-        {isRtc && <RtcMealOccasions />}
-        {!isRtc && <ManufacturersGrid />}
+        {isRtc && (
+          <>
+            <RtcHeroBanner />
+            <OffersSection />
+            <RtcProductShowcase />
+            <RtcCookingGuide />
+            <RtcMealOccasions />
+          </>
+        )}
+
+        {!isRtc && (
+          <>
+            <OffersSection />
+            <ProductSection title="New Arrivals" badge={PRODUCT_BADGES.NEW_ARRIVAL} />
+            <ProductSection title="Featured Products" badge={PRODUCT_BADGES.FEATURED} />
+            <ProductSection title="Hot Products" badge={PRODUCT_BADGES.HOT} />
+            <ManufacturersGrid />
+          </>
+        )}
+
         <InstagramShowcase />
         <PromoBanner />
         {!isRtc && <CategoriesGrid />}

@@ -55,7 +55,7 @@ export default function DiwaliPage() {
       if (
         product?.stockStatus === "out_of_stock" ||
         product?.stockStatus === "OUT_OF_STOCK" ||
-        (product?.stockQuantity !== undefined && product?.stockQuantity <= 0)
+        (product?.stockQuantity !== undefined && (product.stockQuantity ?? 0) <= 0)
       ) {
         outOfStockProducts.push(product);
       } else {

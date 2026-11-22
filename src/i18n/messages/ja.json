@@ -222,6 +222,26 @@
       "occ4Title": "週末のごちそう＆ビリヤニ",
       "occ4Sub": "特別な日やおもてなしに",
       "occ4Desc": "本格ダム・ビリヤニや華やかなスパイス料理ベース。"
+    },
+    "rtcHero": {
+      "badge": "Ready To Cook 専門ストア",
+      "title": "本格インド料理がわずか",
+      "minutesHighlight": "10分で完成",
+      "desc": "職人こだわりの煮込みカレー、ビリヤニベース、手軽な伝統ミックス。食材を切る手間も長時間の仕込みも不要。日本の食卓で手軽に専門店の味わいをお楽しみいただけます。",
+      "cta": "RTCメニューを見る",
+      "stepCooking": "簡単3ステップ調理",
+      "authentic": "100%本格スパイス",
+      "japanDelivery": "日本全国へ配送",
+      "collectionTitle": "特選RTCコレクション",
+      "collectionDesc": "作りたての美味しさを閉じ込めた本格カレー＆ビリヤニ。",
+      "signatureDishes": "シェフ特選",
+      "cookTime": "調理5〜15分"
+    },
+    "rtcShowcase": {
+      "tag": "全品 Ready To Cook メニュー",
+      "title": "本格レディ・トゥ・クック料理",
+      "subtitle": "10分で専門店の味わいが楽しめる、本格インド料理の数々。",
+      "viewCatalog": "カタログを見る"
     }
   },
   "products": {
