@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:rtc": "NEXT_PUBLIC_STORE_SCOPE=rtc NEXT_PUBLIC_STORE_MODE=rtc NEXT_PUBLIC_SITE_URL=http://localhost:3002 next dev -p 3002",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",

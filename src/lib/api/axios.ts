@@ -44,6 +44,7 @@ axiosInstance.interceptors.request.use(
     }
 
     config.headers["x-platform"] = "web";
+    config.headers["x-store-scope"] = process.env.NEXT_PUBLIC_STORE_SCOPE || "main";
 
     return config;
   },
