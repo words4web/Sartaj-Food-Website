@@ -7,6 +7,7 @@ import { QueryProvider } from "@/providers/QueryProvider";
 import { I18nProvider } from "@/providers/I18nProvider";
 import { LoadingOverlay, ThemeProvider, MaintenancePage } from "@/components/common";
 import { NotificationListener } from "@/providers/NotificationListener";
+import { AuthSessionRestorer } from "@/providers/AuthSessionRestorer";
 import { LoyaltyFloatingBubble } from "@/components/loyalty/LoyaltyFloatingBubble";
 import "./globals.css";
 
@@ -148,6 +149,7 @@ export default function RootLayout({
               <QueryProvider>
                 <I18nProvider>
                   <ThemeProvider>
+                    <AuthSessionRestorer />
                     {children}
                     <LoadingOverlay />
                     <NotificationListener />
