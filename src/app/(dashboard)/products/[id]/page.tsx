@@ -14,8 +14,11 @@ import { ProductSpecs } from "@/components/product/ProductSpecs";
 import { ProductReviews } from "@/components/product/ProductReviews";
 import { isProductOutOfStock } from "@/constants/product.constants";
 import { getLocalizedValue } from "@/utils/product/product.utils";
+import { useStore } from "@/hooks/useStore";
+import { RtcProductDetail } from "@/components/product/RtcProductDetail";
 
 export default function ProductDetailPage() {
+  const { isRtc } = useStore();
   const params = useParams();
   const router = useRouter();
   const t = useTranslations();
@@ -56,6 +59,22 @@ export default function ProductDetailPage() {
   const isDiscounted = product?.isDiscounted || originalPrice > price;
   const discountPercent = product?.discountPercent || product?.discountPercentage || 0;
   const isOutOfStock = isProductOutOfStock(product);
+
+  if (isRtc) {
+    return (
+      <RtcProductDetail
+        product={product}
+        name={typeof name === "string" ? name : ""}
+        description={typeof description === "string" ? description : ""}
+        manufacturerName={manufacturerName}
+        price={price}
+        originalPrice={originalPrice}
+        isDiscounted={isDiscounted}
+        discountPercent={discountPercent}
+        isOutOfStock={isOutOfStock}
+      />
+    );
+  }
 
   return (
     <main className="relative z-10 min-h-screen bg-muted/30 pb-16">

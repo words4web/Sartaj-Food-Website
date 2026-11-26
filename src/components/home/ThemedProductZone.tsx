@@ -52,7 +52,6 @@ export function ThemedProductZone() {
       <div className="relative max-w-7xl mx-auto px-2 sm:px-4">
         {isRtc && (
           <>
-            <RtcHeroBanner />
             <OffersSection />
             <RtcProductShowcase />
             <RtcCookingGuide />
