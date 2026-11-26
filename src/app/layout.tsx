@@ -18,8 +18,11 @@ const playfair = Playfair_Display({
   weight: ["400", "700", "900"],
 });
 
+const DEFAULT_SITE_URL = "https://www.sartajfoods.jp";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL;
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.sartajfoods.jp"),
+  metadataBase: new URL(siteUrl),
   title: "Sartaj Foods | Indian Groceries & Spices in Japan",
   description:
     "Sartaj Foods brings Indian groceries, spices ready-to-eat meals and everyday essentials all in one stop and delivers fast and reliable.",

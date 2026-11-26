@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import ProductsContentClient from "./_components/ProductsContentClient";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
-const SITE_URL = "https://www.sartajfoods.jp";
+const DEFAULT_MAIN_URL = "https://www.sartajfoods.jp";
+const DEFAULT_RTC_URL = "https://rtc.sartajfoods.jp";
+const isRtcDeployment = process.env.NEXT_PUBLIC_STORE_MODE === "rtc";
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || (isRtcDeployment ? DEFAULT_RTC_URL : DEFAULT_MAIN_URL);
 const DEFAULT_IMAGE = "/favicons_sartaj/android-chrome-512x512.png";
 
 const formatLabel = (str: string) =>

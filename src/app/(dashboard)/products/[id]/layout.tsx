@@ -39,9 +39,18 @@ export async function generateMetadata({
     const image =
       product?.images?.[0] || product?.image || "/favicons_sartaj/android-chrome-512x512.png";
 
+    const isRtcDeployment = process.env.NEXT_PUBLIC_STORE_MODE === "rtc";
+    const defaultSiteUrl = isRtcDeployment
+      ? "https://rtc.sartajfoods.jp"
+      : "https://www.sartajfoods.jp";
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || defaultSiteUrl;
+    const slugOrId = product?.slug || id;
+    const canonical = `${siteUrl}/products/${slugOrId}`;
+
     return {
       title: `${name} | Buy Online at Sartaj Foods Japan`,
       description,
+      alternates: { canonical },
       openGraph: {
         title: `${name} | Buy Online at Sartaj Foods Japan`,
         description,
