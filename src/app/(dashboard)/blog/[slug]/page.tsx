@@ -34,7 +34,7 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
   }
 
   return (
-    <article className="max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-10 relative z-10 bg-white">
+    <article className="max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-10 relative z-10 bg-background">
       <div className="flex items-center justify-between gap-4 notranslate">
         <Link
           href={ROUTES.BLOG}
@@ -122,9 +122,10 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
                   {faq.question}
                   <ChevronDown className="w-5 h-5 text-muted-foreground group-open:rotate-180 transition-transform duration-200" />
                 </summary>
-                <p className="mt-3 text-muted-foreground text-sm sm:text-base leading-relaxed pl-1">
-                  {faq.answer}
-                </p>
+                <p
+                  className="mt-3 text-muted-foreground text-sm sm:text-base leading-relaxed pl-1"
+                  dangerouslySetInnerHTML={{ __html: parseMarkdown(faq.answer) }}
+                />
               </details>
             ))}
           </div>
