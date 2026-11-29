@@ -225,9 +225,7 @@ export function InstagramShowcase() {
               }`}
             >
               <Grid3X3 className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-              <span>
-                {t("tabAll")} ({instagramFeedData.length})
-              </span>
+              <span>{t("tabAll")}</span>
             </button>
             <button
               onClick={() => setActiveTab("reels")}
@@ -238,9 +236,7 @@ export function InstagramShowcase() {
               }`}
             >
               <Film className="w-3.5 h-3.5" />
-              <span>
-                {t("tabReels")} ({instagramFeedData.filter((i) => i.type === "reel").length})
-              </span>
+              <span>{t("tabReels")}</span>
             </button>
             <button
               onClick={() => setActiveTab("posts")}
@@ -251,9 +247,7 @@ export function InstagramShowcase() {
               }`}
             >
               <Flame className="w-3.5 h-3.5" />
-              <span>
-                {t("tabPosts")} ({instagramFeedData.filter((i) => i.type === "post").length})
-              </span>
+              <span>{t("tabPosts")}</span>
             </button>
           </div>
 

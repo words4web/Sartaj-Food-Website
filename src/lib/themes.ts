@@ -1,5 +1,6 @@
 export type Theme =
   | "default"
+  | "rtc"
   | "sakura"
   | "snowfall"
   | "diwali"
@@ -48,6 +49,30 @@ export interface ThemeConfig {
 }
 
 export const themes: Record<Theme, ThemeConfig> = {
+  rtc: {
+    name: "rtc",
+    label: "Ready To Cook",
+    description: "Signature culinary herb green & sleek silver theme",
+    cssVars: {
+      primary: "#70e000",
+      primaryForeground: "#0a1f02",
+      secondary: "#BFC0C0",
+      secondaryForeground: "#0f172a",
+      accent: "#eaf8dc",
+      accentForeground: "#1b4d02",
+      background: "#f7faf4",
+      foreground: "#0f172a",
+      card: "#ffffff",
+      cardForeground: "#0f172a",
+      border: "#cbe3b3",
+      input: "#BFC0C0",
+      ring: "#70e000",
+      muted: "#edf4e5",
+      mutedForeground: "#40632b",
+    },
+    particles: { enabled: false, type: "none" },
+  },
+
   default: {
     name: "default",
     label: "Default",
@@ -491,6 +516,7 @@ export const themes: Record<Theme, ThemeConfig> = {
 
 /** Colors shown in the theme picker swatches (hex for canvas gradients) */
 export const themeSwatchColors: Record<Theme, [string, string]> = {
+  rtc: ["#70e000", "#BFC0C0"],
   default: ["#243b87", "#006e1c"],
   sakura: ["#d4507a", "#f9a8c9"],
   snowfall: ["#4a7ba7", "#93c5fd"],
@@ -512,8 +538,12 @@ export const themeSwatchColors: Record<Theme, [string, string]> = {
   blackfriday: ["#ff6a00", "#161b22"],
 };
 
+import { isRtcStore } from "@/hooks/useStore";
+
 export function applyTheme(theme: Theme) {
-  const config = themes[theme];
+  // If running on RTC storefront, enforce the dedicated RTC theme
+  const effectiveTheme: Theme = isRtcStore() ? "rtc" : theme;
+  const config = themes[effectiveTheme] || themes.default;
   const root = document.documentElement;
   const v = config.cssVars;
 
@@ -535,12 +565,15 @@ export function applyTheme(theme: Theme) {
   root.style.setProperty("--muted-foreground", v.mutedForeground);
 
   // Also set a data attribute so CSS can do per-theme overrides if needed
-  root.setAttribute("data-theme", theme);
+  root.setAttribute("data-theme", effectiveTheme);
 
-  localStorage.setItem("sartaj-theme", theme);
+  if (!isRtcStore()) {
+    localStorage.setItem("sartaj-theme", effectiveTheme);
+  }
 }
 
 export function getStoredTheme(): Theme {
+  if (isRtcStore()) return "rtc";
   if (typeof window === "undefined") return "default";
   const saved = localStorage.getItem("sartaj-theme");
   if (!saved) {

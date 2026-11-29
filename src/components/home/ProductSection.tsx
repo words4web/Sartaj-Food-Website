@@ -29,9 +29,17 @@ export function ProductSection({ title, badge, showTabs = false }: ProductSectio
 
   const skeletonCount = useCachedSkeletonCount(
     `sartaj_products_count_${badge || "all"}`,
-    productsToRender?.length,
+    apiProducts ? productsToRender.length : undefined,
     4,
   );
+
+  if (skeletonCount === 0 && (isLoading || (!isError && productsToRender.length === 0))) {
+    return null;
+  }
+
+  if (!isLoading && !isError && productsToRender.length === 0) {
+    return null;
+  }
 
   const displayTitle =
     title === "Popular Products"

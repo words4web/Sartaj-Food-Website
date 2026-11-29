@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { Typography } from "@/components/common";
 import {
   AuthHero,
@@ -10,10 +12,14 @@ import {
 } from "@/components/auth";
 import { useTranslations } from "next-intl";
 import { useAuthFlow } from "@/hooks/useAuthFlow";
+import { useAuth } from "@/hooks/useAuth";
+import { ROUTES } from "@/constants/routes";
 import { isErrorKey } from "@/utils/auth/auth.utils";
 
 export default function AuthPage() {
   const t = useTranslations("auth");
+  const router = useRouter();
+  const { isAuthenticated } = useAuth();
   const {
     isLogin,
     step,
@@ -29,6 +35,12 @@ export default function AuthPage() {
     setOtp,
     setStepEmail,
   } = useAuthFlow();
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      router.replace(ROUTES.HOME);
+    }
+  }, [isAuthenticated, router]);
 
   return (
     <div className="min-h-screen w-full flex flex-col lg:flex-row bg-background overflow-hidden relative">

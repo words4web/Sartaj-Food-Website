@@ -186,4 +186,5 @@ export interface ProductGridProps {
   isFetchingNextPage: boolean;
   hasNextPage: boolean | undefined;
   bottomLoadRef: React.RefObject<HTMLDivElement | null>;
+  isRtcMode?: boolean;
 }
