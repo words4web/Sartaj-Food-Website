@@ -2,11 +2,14 @@
 
 import { useState, useEffect } from "react";
 import { HeroSection } from "@/components/home/HeroSection";
+import { RtcVideoHero } from "@/components/home/RtcVideoHero";
 import { ThemedProductZone } from "@/components/home/ThemedProductZone";
 import { useGetAppConfig } from "@/services/config/config.hooks";
 import { useTranslations } from "next-intl";
+import { useStore } from "@/hooks/useStore";
 
 export default function HomePage() {
+  const { isRtc } = useStore();
   const t = useTranslations();
   const { data: appConfig } = useGetAppConfig();
   const [cachedConfig, setCachedConfig] = useState<{
@@ -68,8 +71,10 @@ export default function HomePage() {
 
   return (
     <main className="min-h-screen bg-card">
-      <HeroSection />
+      {/* On RTC, render fullscreen Video Hero (no banner API call); on Main, render banner HeroSection */}
+      {isRtc ? <RtcVideoHero /> : <HeroSection />}
 
+      {/* Free delivery threshold notification marquee */}
       <div className="w-full bg-primary text-primary-foreground py-2 overflow-hidden border-y border-primary/20 text-sm sm:text-base font-black uppercase tracking-wider select-none">
         <div className="flex animate-marquee-slow gap-12">
           <span>{marqueeText}</span>

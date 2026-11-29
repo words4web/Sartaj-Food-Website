@@ -26,8 +26,11 @@ import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { useChangeLanguage } from "@/hooks/useChangeLanguage";
 import { HeaderLoyaltyBadge } from "@/components/layout/HeaderLoyaltyBadge";
 import { Crown } from "lucide-react";
+import { useStore } from "@/hooks/useStore";
+import { cn } from "@/utils/common/common.utils";
 
 export function HeaderActions() {
+  const { isRtc } = useStore();
   const t = useTranslations();
   const dispatch = useDispatch();
   const changeLanguage = useChangeLanguage();
@@ -54,7 +57,12 @@ export function HeaderActions() {
       {isAuthenticated && (
         <Link
           href={ROUTES.ORDERS()}
-          className="relative hidden sm:flex items-center justify-center h-9 w-9 rounded-full text-foreground hover:text-primary hover:bg-accent/60 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 cursor-pointer"
+          className={cn(
+            "relative hidden sm:flex items-center justify-center h-9 w-9 rounded-full transition-all duration-200 focus:outline-none focus-visible:ring-2 cursor-pointer",
+            isRtc
+              ? "text-white hover:text-[#12A14A] hover:bg-white/10 focus-visible:ring-[#12A14A]"
+              : "text-foreground hover:text-primary hover:bg-accent/60 focus-visible:ring-primary/40"
+          )}
           title={t("orders.orderHistory") || "Order History"}
         >
           <Truck className="h-5 w-5" />
@@ -65,13 +73,21 @@ export function HeaderActions() {
       {isAuthenticated && (
         <Link
           href={ROUTES.CART}
-          className="relative flex items-center justify-center h-9 w-9 rounded-full text-foreground hover:text-primary hover:bg-accent/60 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 cursor-pointer"
+          className={cn(
+            "relative flex items-center justify-center h-9 w-9 rounded-full transition-all duration-200 focus:outline-none focus-visible:ring-2 cursor-pointer",
+            isRtc
+              ? "text-white hover:text-[#12A14A] hover:bg-white/10 focus-visible:ring-[#12A14A]"
+              : "text-foreground hover:text-primary hover:bg-accent/60 focus-visible:ring-primary/40"
+          )}
         >
           <ShoppingCart className="h-5 w-5" />
           {cartItemsCount > 0 && (
             <span
               aria-hidden="true"
-              className="absolute -top-0.5 -right-0.5 flex items-center justify-center min-w-[16px] h-4 px-0.5 rounded-full bg-red-500 text-white text-[9px] font-extrabold leading-none ring-2 ring-background animate-in zoom-in duration-200"
+              className={cn(
+                "absolute -top-0.5 -right-0.5 flex items-center justify-center min-w-[16px] h-4 px-0.5 rounded-full text-[9px] font-extrabold leading-none ring-2 ring-background animate-in zoom-in duration-200",
+                isRtc ? "bg-[#12A14A] text-slate-950 font-black shadow-sm" : "bg-red-500 text-white"
+              )}
             >
               {cartItemsCount > 99 ? "99+" : cartItemsCount}
             </span>
@@ -83,13 +99,21 @@ export function HeaderActions() {
       {isAuthenticated && (
         <Link
           href={ROUTES.WISHLIST}
-          className="relative flex items-center justify-center h-9 w-9 rounded-full text-foreground hover:text-primary hover:bg-accent/60 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 cursor-pointer"
+          className={cn(
+            "relative flex items-center justify-center h-9 w-9 rounded-full transition-all duration-200 focus:outline-none focus-visible:ring-2 cursor-pointer",
+            isRtc
+              ? "text-white hover:text-[#12A14A] hover:bg-white/10 focus-visible:ring-[#12A14A]"
+              : "text-foreground hover:text-primary hover:bg-accent/60 focus-visible:ring-primary/40"
+          )}
         >
           <Heart className="h-5 w-5" />
           {wishlistItemsCount > 0 && (
             <span
               aria-hidden="true"
-              className="absolute -top-0.5 -right-0.5 flex items-center justify-center min-w-[16px] h-4 px-0.5 rounded-full bg-red-500 text-white text-[9px] font-extrabold leading-none ring-2 ring-background animate-in zoom-in duration-200"
+              className={cn(
+                "absolute -top-0.5 -right-0.5 flex items-center justify-center min-w-[16px] h-4 px-0.5 rounded-full text-[9px] font-extrabold leading-none ring-2 ring-background animate-in zoom-in duration-200",
+                isRtc ? "bg-[#12A14A] text-slate-950 font-black shadow-sm" : "bg-red-500 text-white"
+              )}
             >
               {wishlistItemsCount > 99 ? "99+" : wishlistItemsCount}
             </span>
@@ -98,12 +122,19 @@ export function HeaderActions() {
       )}
 
       {/* Notifications Bell */}
-      {isAuthenticated && <NotificationBell />}
+      {isAuthenticated && <NotificationBell className={isRtc ? "text-white hover:text-[#12A14A] hover:bg-white/10" : undefined} />}
 
       {/* Language Selector Dropdown */}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button className="flex items-center justify-center h-9 w-9 rounded-full text-foreground hover:text-primary hover:bg-accent/60 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 cursor-pointer text-base">
+          <button
+            className={cn(
+              "flex items-center justify-center h-9 w-9 rounded-full transition-all duration-200 focus:outline-none focus-visible:ring-2 cursor-pointer text-base",
+              isRtc
+                ? "text-white hover:text-[#12A14A] hover:bg-white/10 focus-visible:ring-[#12A14A]"
+                : "text-foreground hover:text-primary hover:bg-accent/60 focus-visible:ring-primary/40"
+            )}
+          >
             <span>{currentLanguage?.flag || "🌐"}</span>
           </button>
         </DropdownMenuTrigger>
@@ -132,8 +163,20 @@ export function HeaderActions() {
       {/* User / Settings Dropdown */}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button className="flex items-center gap-2 text-foreground hover:text-primary font-medium text-sm focus:outline-none transition-colors duration-200 cursor-pointer">
-            <div className="flex items-center justify-center h-10 w-10 rounded-full bg-primary/10 border border-primary/20 text-primary font-bold text-sm tracking-wider hover:bg-primary/20 transition-all">
+          <button
+            className={cn(
+              "flex items-center gap-2 font-medium text-sm focus:outline-none transition-colors duration-200 cursor-pointer",
+              isRtc ? "text-white hover:text-[#12A14A]" : "text-foreground hover:text-primary"
+            )}
+          >
+            <div
+              className={cn(
+                "flex items-center justify-center h-10 w-10 rounded-full font-bold text-sm tracking-wider transition-all",
+                isRtc
+                  ? "bg-[#12A14A]/20 border border-[#12A14A]/60 text-[#12A14A] hover:bg-[#12A14A]/30 shadow-[0_0_15px_rgba(18,161,74,0.2)]"
+                  : "bg-primary/10 border border-primary/20 text-primary hover:bg-primary/20"
+              )}
+            >
               {isAuthenticated && user?.fullName ? (
                 user?.fullName?.charAt(0)?.toUpperCase()
               ) : (

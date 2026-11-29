@@ -9,8 +9,16 @@ import { CartActions } from "@/components/cart/CartActions";
 import { ThemedImage, WishlistButton } from "@/components/common";
 import { useAuth } from "@/hooks/useAuth";
 import { getLocalizedValue, decodeHtmlEntities } from "@/utils/product/product.utils";
+import { useStore } from "@/hooks/useStore";
+import { RtcProductCard } from "./RtcProductCard";
 
 export function ProductCard({ product, badgeOverride }: ProductCardProps) {
+  const { isRtc } = useStore();
+
+  if (isRtc) {
+    return <RtcProductCard product={product} badgeOverride={badgeOverride} />;
+  }
+
   const t = useTranslations();
   const locale = useLocale();
   const { isAuthenticated } = useAuth();

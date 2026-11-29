@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 import { STORAGE_KEYS } from "@/constants/storage.constants";
 import { cn } from "@/utils/common/common.utils";
 import { getCleanCategorySearchParams } from "@/utils/product/product.utils";
+import { useStore } from "@/hooks/useStore";
 
 interface SearchBarProps {
   className?: string;
@@ -15,6 +16,7 @@ interface SearchBarProps {
 }
 
 export function SearchBar({ className, isMobile = false }: SearchBarProps) {
+  const { isRtc } = useStore();
   const t = useTranslations();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -151,7 +153,12 @@ export function SearchBar({ className, isMobile = false }: SearchBarProps) {
               timeoutRef.current = setTimeout(() => setIsFocused(false), 200);
             }}
             placeholder={`${t("common.search")}...`}
-            className="w-full pl-4 pr-20 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+            className={cn(
+              "w-full pl-4 pr-20 py-2 rounded-lg text-sm transition-all focus:outline-none",
+              isRtc
+                ? "bg-slate-900/80 text-white placeholder:text-[#BFC0C0]/70 border border-[#BFC0C0]/40 focus:border-[#12A14A] focus:ring-2 focus:ring-[#12A14A]/40 shadow-inner"
+                : "border border-border text-foreground focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            )}
           />
           {searchValue && (
             <button
@@ -163,7 +170,7 @@ export function SearchBar({ className, isMobile = false }: SearchBarProps) {
             </button>
           )}
           <button type="submit" className="absolute right-3 top-2.5 cursor-pointer z-10">
-            <Search className="h-5 w-5 text-muted-foreground hover:text-primary transition-colors" />
+            <Search className={cn("h-5 w-5 transition-colors", isRtc ? "text-[#12A14A] hover:text-[#0e823b]" : "text-muted-foreground hover:text-primary")} />
           </button>
         </div>
       </form>

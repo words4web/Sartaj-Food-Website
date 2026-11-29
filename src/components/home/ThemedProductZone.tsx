@@ -13,8 +13,14 @@ import { PRODUCT_BADGES } from "@/constants/product.constants";
 import { Testimonials } from "@/components/home/Testimonials";
 import { StoreLocation } from "@/components/home/StoreLocation";
 import { InstagramShowcase } from "@/components/home/InstagramShowcase";
+import { RtcCookingGuide } from "@/components/home/RtcCookingGuide";
+import { RtcMealOccasions } from "@/components/home/RtcMealOccasions";
+import { RtcProductShowcase } from "@/components/home/RtcProductShowcase";
+import { RtcHeroBanner } from "@/components/home/RtcHeroBanner";
+import { useStore } from "@/hooks/useStore";
 
 export function ThemedProductZone() {
+  const { isRtc } = useStore();
   const currentTheme = useSelector((state: RootState) => state.locale.theme);
 
   // Theme-specific ambient gradient tint over this zone
@@ -45,15 +51,29 @@ export function ThemedProductZone() {
       )}
 
       <div className="relative max-w-7xl mx-auto px-2 sm:px-4">
-        <BlackFridayBanner />
-        <OffersSection />
-        <ProductSection title="New Arrivals" badge={PRODUCT_BADGES.NEW_ARRIVAL} />
-        <ProductSection title="Featured Products" badge={PRODUCT_BADGES.FEATURED} />
-        <ProductSection title="Hot Products" badge={PRODUCT_BADGES.HOT} />
-        <ManufacturersGrid />
+        {isRtc && (
+          <>
+            <OffersSection />
+            <RtcProductShowcase />
+            <RtcCookingGuide />
+            <RtcMealOccasions />
+          </>
+        )}
+
+        {!isRtc && (
+          <>
+            <BlackFridayBanner />
+            <OffersSection />
+            <ProductSection title="New Arrivals" badge={PRODUCT_BADGES.NEW_ARRIVAL} />
+            <ProductSection title="Featured Products" badge={PRODUCT_BADGES.FEATURED} />
+            <ProductSection title="Hot Products" badge={PRODUCT_BADGES.HOT} />
+            <ManufacturersGrid />
+          </>
+        )}
+
         <InstagramShowcase />
         <PromoBanner />
-        <CategoriesGrid />
+        {!isRtc && <CategoriesGrid />}
         <TrustSignals />
         <Testimonials />
         <StoreLocation />

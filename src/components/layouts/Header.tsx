@@ -12,8 +12,10 @@ import { HeaderActions } from "./HeaderActions";
 import { CategoryMarqueeStrip } from "./CategoryMarqueeStrip";
 import { SearchBar } from "./SearchBar";
 import { useTranslations } from "next-intl";
+import { useStore } from "@/hooks/useStore";
 
 export function Header() {
+  const { isRtc } = useStore();
   const { isAuthenticated } = useAuth();
   useGetProfile(isAuthenticated);
   useGetCart(isAuthenticated);
@@ -25,16 +27,24 @@ export function Header() {
 
   return (
     <>
-      <div className="notranslate w-full bg-[#1e293b] hover:bg-[#1a2332] text-white py-2 overflow-hidden border-b border-slate-900/60 text-base sm:text-lg font-extrabold select-none relative z-50 transition-colors">
-        <div className="flex animate-marquee-slow gap-8 block">
-          <span>{tTranslate("common.marqueeRecommendation")}</span>
-          <span>{tTranslate("common.marqueeRecommendation")}</span>
-          <span>{tTranslate("common.marqueeRecommendation")}</span>
-          <span>{tTranslate("common.marqueeRecommendation")}</span>
+      {!isRtc && (
+        <div className="notranslate w-full bg-[#1e293b] hover:bg-[#1a2332] text-white py-2 overflow-hidden border-b border-slate-900/60 text-base sm:text-lg font-extrabold select-none relative z-50 transition-colors">
+          <div className="flex animate-marquee-slow gap-8 block hover:text-amber-300 transition-colors">
+            <span>{tTranslate("common.marqueeRecommendation")}</span>
+            <span>{tTranslate("common.marqueeRecommendation")}</span>
+            <span>{tTranslate("common.marqueeRecommendation")}</span>
+            <span>{tTranslate("common.marqueeRecommendation")}</span>
+          </div>
         </div>
-      </div>
+      )}
 
-      <header className="notranslate sticky top-0 z-50 w-full bg-background border-b border-border shadow-[0_4px_30px_rgba(0,0,0,0.03)]">
+      <header
+        className={`notranslate sticky top-0 z-50 w-full transition-colors duration-300 ${
+          isRtc
+            ? "bg-[#0b1320]/90 backdrop-blur-2xl border-b border-[#BFC0C0]/25 shadow-[0_4px_30px_rgba(0,0,0,0.6)] text-white"
+            : "bg-background border-b border-border shadow-[0_4px_30px_rgba(0,0,0,0.03)]"
+        }`}
+      >
         <div className="relative z-40 max-w-7xl mx-auto pl-1 pr-2 sm:px-4 py-3 grid grid-cols-[auto_1fr_auto] gap-x-2 sm:gap-x-4 gap-y-3 items-center">
           <Link href={ROUTES.HOME} className="flex items-center min-w-fit col-start-1">
             <img
@@ -52,7 +62,7 @@ export function Header() {
             <HeaderActions />
           </div>
         </div>
-        <CategoryMarqueeStrip />
+        {!isRtc && <CategoryMarqueeStrip />}
       </header>
     </>
   );

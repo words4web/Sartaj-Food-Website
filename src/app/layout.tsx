@@ -7,6 +7,7 @@ import { QueryProvider } from "@/providers/QueryProvider";
 import { I18nProvider } from "@/providers/I18nProvider";
 import { LoadingOverlay, ThemeProvider, MaintenancePage } from "@/components/common";
 import { NotificationListener } from "@/providers/NotificationListener";
+import { AuthSessionRestorer } from "@/providers/AuthSessionRestorer";
 import { LoyaltyFloatingBubble } from "@/components/loyalty/LoyaltyFloatingBubble";
 import "./globals.css";
 
@@ -18,8 +19,11 @@ const playfair = Playfair_Display({
   weight: ["400", "700", "900"],
 });
 
+const DEFAULT_SITE_URL = "https://www.sartajfoods.jp";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL;
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.sartajfoods.jp"),
+  metadataBase: new URL(siteUrl),
   title: "Sartaj Foods | Indian Groceries & Spices in Japan",
   description:
     "Sartaj Foods brings Indian groceries, spices ready-to-eat meals and everyday essentials all in one stop and delivers fast and reliable.",
@@ -145,6 +149,7 @@ export default function RootLayout({
               <QueryProvider>
                 <I18nProvider>
                   <ThemeProvider>
+                    <AuthSessionRestorer />
                     {children}
                     <LoadingOverlay />
                     <NotificationListener />

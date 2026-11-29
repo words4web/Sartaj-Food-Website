@@ -8,12 +8,14 @@ import { useGetInfiniteProductsByCategory } from "@/services/product/product.hoo
 import { ICategory } from "@/types/product/product.types";
 import { AuthLoadingOverlay } from "@/components/common/AuthLoadingOverlay";
 import { ROUTES } from "@/constants/routes";
+import { useStore } from "@/hooks/useStore";
 import { CategorySidebar } from "./CategorySidebar";
 import { FilterControls } from "./FilterControls";
 import { ProductGrid } from "./ProductGrid";
 import { CategorySeoSection } from "./CategorySeoSection";
 
 function ProductsContent() {
+  const { isRtc } = useStore();
   const t = useTranslations();
   const locale = useLocale();
   const searchParams = useSearchParams();
@@ -218,14 +220,16 @@ function ProductsContent() {
     <main className="relative z-10 min-h-screen bg-muted/40 py-4 sm:py-8">
       <div className="max-w-7xl mx-auto px-2 sm:px-4">
         <div className="flex flex-col lg:flex-row gap-6 sm:gap-8 items-start">
-          <CategorySidebar
-            scrollContainerRef={scrollContainerRef}
-            scrollState={scrollState}
-            isCategoriesLoading={isCategoriesLoading}
-            categoriesError={categoriesError}
-            refetchCategories={refetchCategories}
-            categoriesList={categoriesList}
-          />
+          {!isRtc && (
+            <CategorySidebar
+              scrollContainerRef={scrollContainerRef}
+              scrollState={scrollState}
+              isCategoriesLoading={isCategoriesLoading}
+              categoriesError={categoriesError}
+              refetchCategories={refetchCategories}
+              categoriesList={categoriesList}
+            />
+          )}
           <div className="flex-1 w-full min-w-0 space-y-6">
             <FilterControls
               subCategories={subCategories}
@@ -243,6 +247,7 @@ function ProductsContent() {
               isFetchingNextPage={isFetchingNextPage}
               hasNextPage={hasNextPage}
               bottomLoadRef={bottomLoadRef}
+              isRtcMode={isRtc}
             />
             <CategorySeoSection categoryId={activeCategoryId} />
           </div>

@@ -8,9 +8,11 @@ import { RootState } from "@/lib/store";
 import { ParticleCanvas } from "./ParticleCanvas";
 import { ParticleType } from "@/types/common.types";
 import { useGetActiveTheme } from "@/services/theme/theme.hooks";
+import { useStore } from "@/hooks/useStore";
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const dispatch = useDispatch();
+  const { isRtc } = useStore();
   const currentTheme = useSelector((state: RootState) => state.locale.theme);
 
   useEffect(() => {
@@ -19,14 +21,16 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     dispatch(setTheme(saved as Theme));
   }, [dispatch]);
 
+  // Only calls backend active theme API on Main store (disabled on RTC via hook)
   useGetActiveTheme();
 
   useEffect(() => {
-    applyTheme(currentTheme);
-  }, [currentTheme]);
+    applyTheme(isRtc ? "rtc" : currentTheme);
+  }, [currentTheme, isRtc]);
 
-  const particleType: ParticleType =
-    (themes[currentTheme]?.particles?.type as ParticleType) ?? "none";
+  const particleType: ParticleType = isRtc
+    ? "none"
+    : ((themes[currentTheme]?.particles?.type as ParticleType) ?? "none");
 
   return (
     <>
