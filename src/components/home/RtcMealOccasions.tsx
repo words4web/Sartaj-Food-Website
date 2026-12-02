@@ -30,8 +30,7 @@ export function RtcMealOccasions() {
       icon: Sunrise,
       image: "/rtc-occasions/breakfast.webp",
       href: ROUTES.PRODUCTS(),
-      color:
-        "from-rose-500/15 to-pink-500/5 border-rose-500/30 text-rose-600 dark:text-rose-400",
+      color: "from-rose-500/15 to-pink-500/5 border-rose-500/30 text-rose-600 dark:text-rose-400",
       accentBg: "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20",
     },
     {
@@ -105,8 +104,12 @@ export function RtcMealOccasions() {
                   <div className="p-4 flex flex-col justify-between flex-1 bg-card">
                     <div>
                       <h3 className="text-base font-bold text-foreground mb-1">{occ.title}</h3>
-                      <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 mb-1.5">{occ.subtitle}</p>
-                      <p className="text-xs text-muted-foreground leading-relaxed">{occ.description}</p>
+                      <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 mb-1.5">
+                        {occ.subtitle}
+                      </p>
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        {occ.description}
+                      </p>
                     </div>
                     <div className="mt-3 pt-2.5 border-t border-border/50 flex items-center justify-between text-xs font-semibold text-foreground">
                       <span>{t("browseCategory")}</span>
@@ -154,12 +157,8 @@ export function RtcMealOccasions() {
                           </span>
                         </div>
 
-                        <h3 className="text-base font-bold text-foreground mb-1">
-                          {occ.title}
-                        </h3>
-                        <p className="text-xs font-semibold text-primary mb-3">
-                          {occ.subtitle}
-                        </p>
+                        <h3 className="text-base font-bold text-foreground mb-1">{occ.title}</h3>
+                        <p className="text-xs font-semibold text-primary mb-3">{occ.subtitle}</p>
                         <p className="text-xs text-muted-foreground leading-relaxed">
                           {occ.description}
                         </p>
