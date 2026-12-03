@@ -122,24 +122,24 @@ export const themes: Record<Theme, ThemeConfig> = {
 
   snowfall: {
     name: "snowfall",
-    label: "Snowfall Winter",
-    description: "Cool icy winter theme",
+    label: "Christmas Snowfall",
+    description: "Deep pine green & festive Christmas red theme with snowfall",
     cssVars: {
-      primary: "oklch(0.52 0.14 230)", // steel blue
-      primaryForeground: "oklch(0.98 0 0)",
-      secondary: "oklch(0.93 0.04 220)",
-      secondaryForeground: "oklch(0.28 0.1 220)",
-      accent: "oklch(0.9 0.06 215)",
-      accentForeground: "oklch(0.3 0.12 220)",
-      background: "oklch(0.975 0.01 220)",
-      foreground: "oklch(0.18 0.06 225)",
-      card: "oklch(1 0.005 220)",
-      cardForeground: "oklch(0.18 0.06 225)",
-      border: "oklch(0.86 0.05 220)",
-      input: "oklch(0.86 0.05 220)",
-      ring: "oklch(0.52 0.14 230)",
-      muted: "oklch(0.93 0.04 220)",
-      mutedForeground: "oklch(0.5 0.07 220)",
+      primary: "#dc2626", // Vibrant Christmas red
+      primaryForeground: "#ffffff",
+      secondary: "#0b4f3a", // Rich pine green
+      secondaryForeground: "#f8fafc",
+      accent: "#115e46", // Dark evergreen highlight
+      accentForeground: "#fde68a", // Warm champagne gold
+      background: "#042f24", // Deep dark pine green
+      foreground: "#f3f4f6", // Crisp snow-white text
+      card: "#064e3b", // Dark pine green card
+      cardForeground: "#f3f4f6", // Crisp snow-white card text
+      border: "#0f6a50", // Subtle evergreen border
+      input: "#0f6a50",
+      ring: "#dc2626",
+      muted: "#093d2f",
+      mutedForeground: "#cbd5e1", // Soft silver-white muted text
     },
     particles: { enabled: true, type: "snowflake" },
   },
@@ -519,7 +519,7 @@ export const themeSwatchColors: Record<Theme, [string, string]> = {
   rtc: ["#70e000", "#BFC0C0"],
   default: ["#243b87", "#006e1c"],
   sakura: ["#d4507a", "#f9a8c9"],
-  snowfall: ["#4a7ba7", "#93c5fd"],
+  snowfall: ["#dc2626", "#064e3b"],
   diwali: ["#d4771a", "#f59e0b"],
   emerald: ["#0f5132", "#a3e635"],
   midnight: ["#0f172a", "#38bdf8"],

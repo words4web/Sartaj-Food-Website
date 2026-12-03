@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import dynamic from "next/dynamic";
 import { useGetAllProducts, useGetDiscountedProducts } from "@/services/product/product.hooks";
 import { ProductCard } from "@/components/common/ProductCard";
 import { ProductGridSkeleton } from "@/components/skeletons/ProductCardSkeleton";
@@ -13,6 +14,11 @@ import Link from "next/link";
 import { ROUTES } from "@/constants/routes";
 
 const HALDIRAM_PAGE_LIMIT = 100;
+
+const DotLottieReact = dynamic(
+  () => import("@lottiefiles/dotlottie-react").then((mod) => mod.DotLottieReact),
+  { ssr: false },
+);
 
 export default function ChristmasPage() {
   const tCommon = useTranslations("common");
@@ -150,6 +156,12 @@ export default function ChristmasPage() {
         <div className="absolute -left-20 -top-20 w-72 h-72 bg-amber-300/20 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-emerald-400/20 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1.2px,transparent_1.2px)] [background-size:26px_26px] opacity-15 pointer-events-none" />
+        <div className="absolute left-1 sm:left-4 top-0 w-20 h-20 sm:w-36 sm:h-36 lg:w-44 lg:h-44 pointer-events-none opacity-90 z-10">
+          <DotLottieReact src="/animations/christmas-chimes.json" loop autoplay />
+        </div>
+        <div className="absolute right-1 sm:right-4 top-0 w-20 h-20 sm:w-36 sm:h-36 lg:w-44 lg:h-44 pointer-events-none opacity-90 z-10">
+          <DotLottieReact src="/animations/christmas-chimes.json" loop autoplay />
+        </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <Link
@@ -183,9 +195,9 @@ export default function ChristmasPage() {
               </p>
             </div>
 
-            <div className="flex items-center gap-3 bg-white/10 border border-amber-300/40 rounded-2xl p-4 backdrop-blur-md self-start lg:self-auto">
-              <div className="h-12 w-12 rounded-xl bg-amber-300/20 border border-amber-300/40 flex items-center justify-center shrink-0">
-                <Gift className="h-6 w-6 text-amber-200" />
+            <div className="flex items-center gap-4 bg-white/10 border border-amber-300/40 rounded-2xl p-4 sm:p-5 backdrop-blur-md self-start lg:self-auto">
+              <div className="w-28 h-28 sm:w-36 sm:h-36 shrink-0 pointer-events-none">
+                <DotLottieReact src="/animations/christmas-tree.json" loop autoplay />
               </div>
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-amber-300">

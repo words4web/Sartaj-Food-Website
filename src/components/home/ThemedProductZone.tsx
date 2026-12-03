@@ -28,7 +28,7 @@ export function ThemedProductZone() {
     sakura:
       "radial-gradient(ellipse at 20% 50%, oklch(0.95 0.06 355 / 0.35) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, oklch(0.92 0.08 340 / 0.25) 0%, transparent 55%)",
     snowfall:
-      "radial-gradient(ellipse at 30% 30%, oklch(0.93 0.04 220 / 0.4) 0%, transparent 60%), radial-gradient(ellipse at 70% 80%, oklch(0.95 0.05 215 / 0.3) 0%, transparent 55%)",
+      "radial-gradient(ellipse at 25% 25%, rgba(220, 38, 38, 0.14) 0%, transparent 55%), radial-gradient(ellipse at 75% 80%, rgba(16, 185, 129, 0.14) 0%, transparent 55%)",
     diwali:
       "radial-gradient(ellipse at 50% 0%, oklch(0.92 0.1 55 / 0.4) 0%, transparent 60%), radial-gradient(ellipse at 20% 80%, oklch(0.95 0.07 60 / 0.25) 0%, transparent 55%)",
     default: "none",
