@@ -101,10 +101,10 @@ export function Testimonials() {
       bg: "bg-pink-500/10",
     },
     snowfall: {
-      border: "border-blue-200/55 dark:border-blue-900/40",
-      glow: "hover:shadow-[0_12px_30px_-8px_rgba(147,197,253,0.22)]",
-      text: "text-blue-500",
-      bg: "bg-blue-500/10",
+      border: "border-emerald-700/50 dark:border-emerald-700/50",
+      glow: "hover:shadow-[0_12px_30px_-8px_rgba(220,38,38,0.22)]",
+      text: "text-red-400",
+      bg: "bg-red-500/15",
     },
     diwali: {
       border: "border-amber-200/55 dark:border-amber-900/40",
@@ -122,7 +122,7 @@ export function Testimonials() {
 
   const themeDotStyles: Record<string, string> = {
     sakura: "bg-pink-500",
-    snowfall: "bg-blue-500",
+    snowfall: "bg-red-600",
     diwali: "bg-amber-500",
     default: "bg-primary",
   };

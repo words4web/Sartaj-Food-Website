@@ -483,21 +483,21 @@
 }
 
 [data-theme="snowfall"] {
-  --trust-glow-1: rgba(74, 123, 167, 0.15);
-  --trust-glow-2: rgba(147, 197, 253, 0.12);
-  --trust-card-bg: rgba(255, 255, 255, 0.75);
-  --trust-card-border: rgba(74, 123, 167, 0.08);
-  --trust-card-hover-bg: rgba(255, 255, 255, 0.95);
-  --trust-card-hover-border: rgba(74, 123, 167, 0.22);
+  --trust-glow-1: rgba(220, 38, 38, 0.18);
+  --trust-glow-2: rgba(6, 78, 59, 0.25);
+  --trust-card-bg: rgba(6, 78, 59, 0.75);
+  --trust-card-border: rgba(16, 185, 129, 0.2);
+  --trust-card-hover-bg: rgba(6, 78, 59, 0.95);
+  --trust-card-hover-border: rgba(220, 38, 38, 0.4);
 
   /* Promo Banner Theme Variables */
-  --promo-glow: 0 20px 50px rgba(147, 197, 253, 0.15);
-  --promo-btn-bg: oklch(0.6 0.15 240);
-  --promo-btn-hover-bg: oklch(0.55 0.15 240);
+  --promo-glow: 0 20px 50px rgba(220, 38, 38, 0.2);
+  --promo-btn-bg: #dc2626;
+  --promo-btn-hover-bg: #b91c1c;
   --promo-btn-text: #ffffff;
-  --promo-btn-hover-shadow: rgba(147, 197, 253, 0.35);
-  --promo-highlight-text: oklch(0.85 0.08 240);
-  --promo-accent-orb: rgba(147, 197, 253, 0.12);
+  --promo-btn-hover-shadow: rgba(220, 38, 38, 0.35);
+  --promo-highlight-text: #fde68a;
+  --promo-accent-orb: rgba(251, 191, 36, 0.15);
 }
 
 [data-theme="diwali"] {
@@ -688,6 +688,7 @@
   word-break: normal !important;
   overflow-wrap: break-word !important;
   word-wrap: break-word !important;
+  color: var(--foreground) !important;
 }
 
 .product-rich-description p {

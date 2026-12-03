@@ -22,11 +22,11 @@ export function StoreLocation() {
       accent: "from-pink-500 to-rose-400",
     },
     snowfall: {
-      border: "border-blue-200/55 dark:border-blue-900/40",
-      glow: "shadow-[0_12px_30px_-8px_rgba(147,197,253,0.15)]",
-      text: "text-blue-600 dark:text-blue-400",
-      bg: "bg-blue-50/80 dark:bg-blue-950/20",
-      accent: "from-blue-500 to-cyan-400",
+      border: "border-emerald-700/50",
+      glow: "shadow-[0_12px_30px_-8px_rgba(220,38,38,0.2)]",
+      text: "text-red-400",
+      bg: "bg-emerald-950/50",
+      accent: "from-red-600 to-emerald-700",
     },
     diwali: {
       border: "border-amber-200/55 dark:border-amber-900/40",
