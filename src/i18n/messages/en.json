@@ -756,5 +756,23 @@
     "categorySweetsBadge": "Diwali Sweets",
     "categoryPuja": "Festive Puja & Decor",
     "categoryPujaBadge": "Puja & Decor"
+  },
+  "christmas": {
+    "badge": "Christmas Special",
+    "discountBadge": "Festive Deals Live",
+    "bannerHighlight": "CHRISTMAS",
+    "bannerTitleRest": "FESTIVE SALE",
+    "heroSubtitle": "Celebrate the season with festive discounts on authentic Indian sweets, snacks, spices, and ready-to-cook favorites across Japan.",
+    "shopNow": "Shop Christmas Deals",
+    "ticketTag": "Limited Time",
+    "ticketTop": "HOLIDAY",
+    "ticketMain": "FESTIVE",
+    "ticketAccent": "DEALS",
+    "ticketFooter": "Season of Joy & Savings",
+    "allItems": "All Festive Deals",
+    "sweets": "Sweets & Mithai",
+    "namkeen": "Snacks & Namkeen",
+    "viewAllProducts": "View All Products",
+    "noProducts": "No products found in this category."
   }
 }

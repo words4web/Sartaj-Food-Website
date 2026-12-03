@@ -19,7 +19,8 @@ const isPublicPath = (path: string): boolean => {
     path === "/sale" ||
     path === "/navratri" ||
     path === "/diwali" ||
-    path === "/black-friday"
+    path === "/black-friday" ||
+    path === "/christmas"
   ) {
     return true;
   }

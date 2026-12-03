@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { redirect } from "next/navigation";
 import { useGetAllProducts, useGetDiscountedProducts } from "@/services/product/product.hooks";
 import { ProductCard } from "@/components/common/ProductCard";
 import { ProductGridSkeleton } from "@/components/skeletons/ProductCardSkeleton";
@@ -16,6 +17,9 @@ import { ROUTES } from "@/constants/routes";
 const HALDIRAM_PAGE_LIMIT = 100;
 
 export default function BlackFridayPage() {
+  redirect(ROUTES.HOME);
+  return null;
+
   const tCommon = useTranslations("common");
   const tBF = useTranslations("blackfriday");
   const isDesktop = useIsDesktop();

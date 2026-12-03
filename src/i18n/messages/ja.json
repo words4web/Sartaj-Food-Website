@@ -756,5 +756,23 @@
     "categorySweetsBadge": "スイーツ",
     "categoryPuja": "フェスティブ装飾・プージャ用品",
     "categoryPujaBadge": "プージャ＆装飾"
+  },
+  "christmas": {
+    "badge": "クリスマス特別セール",
+    "discountBadge": "ホリデー限定価格",
+    "bannerHighlight": "クリスマス",
+    "bannerTitleRest": "フェスティブセール",
+    "heroSubtitle": "本場のインドスイーツ、スナック、スパイス、レトルト食品をお得なクリスマス価格でお届けします。",
+    "shopNow": "クリスマスセールを見る",
+    "ticketTag": "期間限定",
+    "ticketTop": "HOLIDAY",
+    "ticketMain": "FESTIVE",
+    "ticketAccent": "DEALS",
+    "ticketFooter": "冬の特別セール開催中",
+    "allItems": "すべてのセール商品",
+    "sweets": "スイーツ＆ミタイ",
+    "namkeen": "スナック＆ナムキーン",
+    "viewAllProducts": "すべての商品を見る",
+    "noProducts": "このカテゴリーに商品が見つかりませんでした。"
   }
 }

@@ -756,5 +756,23 @@
     "categorySweetsBadge": "মিষ্টি",
     "categoryPuja": "পূজা ও সাজসজ্জা",
     "categoryPujaBadge": "পূজা সামগ্রী"
+  },
+  "christmas": {
+    "badge": "ক্রিসমাস স্পেশাল",
+    "discountBadge": "উৎসবের অফার লাইভ",
+    "bannerHighlight": "ক্রিসমাস",
+    "bannerTitleRest": "ফেস্টিভ সেল",
+    "heroSubtitle": "মিষ্টি, স্ন্যাকস, মশলা এবং রেডি-টু-কুক খাবারে বিশেষ ক্রিসমাস ছাড়ের সাথে উৎসব উদযাপন করুন।",
+    "shopNow": "ক্রিসমাস ডিল দেখুন",
+    "ticketTag": "সীমিত সময়",
+    "ticketTop": "HOLIDAY",
+    "ticketMain": "FESTIVE",
+    "ticketAccent": "DEALS",
+    "ticketFooter": "আনন্দ ও সাশ্রয়ের মৌসুম",
+    "allItems": "সব ফেস্টিভ ডিল",
+    "sweets": "মিষ্টি",
+    "namkeen": "স্ন্যাকস ও নোনতা",
+    "viewAllProducts": "সব পণ্য দেখুন",
+    "noProducts": "এই বিভাগে কোনো পণ্য পাওয়া যায়নি।"
   }
 }
