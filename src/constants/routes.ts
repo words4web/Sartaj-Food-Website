@@ -12,6 +12,7 @@ export const ROUTES = {
   NAVRATRI: "/navratri",
   DIWALI: "/diwali",
   BLACK_FRIDAY: "/black-friday",
+  CHRISTMAS: "/christmas",
 
   // Authenticated / Dashboard routes
   HOME: "/",

@@ -756,5 +756,23 @@
     "categorySweetsBadge": "मिठाई",
     "categoryPuja": "पूजा र सजावट",
     "categoryPujaBadge": "पूजा सामग्री"
+  },
+  "christmas": {
+    "badge": "क्रिसमस विशेष",
+    "discountBadge": "चाडपर्व अफर लाइभ",
+    "bannerHighlight": "क्रिसमस",
+    "bannerTitleRest": "फेस्टिभ सेल",
+    "heroSubtitle": "मिठाई, नमकिन, मसला र रेडी-टु-कुक परिकारहरूमा विशेष क्रिसमस छुटको साथ चाडपर्व मनाउनुहोस्।",
+    "shopNow": "क्रिसमस डिलहरू हेर्नुहोस्",
+    "ticketTag": "सीमित समय",
+    "ticketTop": "HOLIDAY",
+    "ticketMain": "FESTIVE",
+    "ticketAccent": "DEALS",
+    "ticketFooter": "खुसी र बचतको मौसम",
+    "allItems": "सबै फेस्टिभ डिलहरू",
+    "sweets": "मिठाईहरू",
+    "namkeen": "स्न्याक्स र नमकिन",
+    "viewAllProducts": "सबै उत्पादनहरू हेर्नुहोस्",
+    "noProducts": "यस श्रेणीमा कुनै उत्पादन भेटिएन।"
   }
 }
