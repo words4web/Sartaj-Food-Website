@@ -238,6 +238,7 @@ function ProductsContent() {
               productsLength={products?.length}
               hasActiveFilters={hasActiveFilters}
               locale={locale}
+              categoriesList={!isRtc ? categoriesList : undefined}
             />
             <ProductGrid
               isProductsLoading={isProductsLoading}

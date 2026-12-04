@@ -39,7 +39,7 @@ export function CategorySeoSection({ categoryId }: CategorySeoSectionProps) {
           </div>
         </div>
 
-        <div className="space-y-3.5 text-sm sm:text-base leading-relaxed text-muted-foreground">
+        <div className="space-y-3.5 text-sm sm:text-base leading-relaxed text-muted-foreground [&_a]:text-amber-400 [&_a]:underline [&_a]:hover:text-amber-300">
           {content.paragraphs.map((paragraphHtml, index) => (
             <p
               key={index}

@@ -53,7 +53,7 @@ export const getCategorySizeClasses = (size?: "sm" | "md" | "lg"): CategorySizeC
 
   let innerSizeClasses = "h-22 w-22";
   if (isSmall) {
-    innerSizeClasses = "h-13 w-13";
+    innerSizeClasses = "h-9 w-9 sm:h-13 sm:w-13";
   } else if (isLarge) {
     innerSizeClasses = "h-20 w-20 min-[380px]:h-24 min-[380px]:w-24 sm:h-30 sm:w-30";
   }

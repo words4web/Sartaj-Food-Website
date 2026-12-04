@@ -102,7 +102,7 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
           return (
             <p
               key={i}
-              className="text-muted-foreground leading-relaxed text-base sm:text-lg"
+              className="text-muted-foreground leading-relaxed text-base sm:text-lg [&_a]:text-amber-400 [&_a]:underline [&_a]:hover:text-amber-300"
               dangerouslySetInnerHTML={{ __html: parseMarkdown(block?.value) }}
             />
           );
@@ -123,7 +123,7 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
                   <ChevronDown className="w-5 h-5 text-muted-foreground group-open:rotate-180 transition-transform duration-200" />
                 </summary>
                 <p
-                  className="mt-3 text-muted-foreground text-sm sm:text-base leading-relaxed pl-1"
+                  className="mt-3 text-muted-foreground text-sm sm:text-base leading-relaxed pl-1 [&_a]:text-amber-400 [&_a]:underline [&_a]:hover:text-amber-300"
                   dangerouslySetInnerHTML={{ __html: parseMarkdown(faq.answer) }}
                 />
               </details>
