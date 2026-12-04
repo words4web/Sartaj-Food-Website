@@ -56,7 +56,7 @@ export function BadgeFilter() {
           <Button
             variant="outline"
             size="sm"
-            className="rounded-xl border-border/80 hover:bg-muted/50 gap-2 font-medium"
+            className="rounded-xl border-border/80 bg-card text-card-foreground hover:bg-muted/50 gap-2 font-medium"
           >
             <Award className="h-4 w-4 text-muted-foreground" />
             <span>{activeOptionLabel || "Tags"}</span>
@@ -65,7 +65,7 @@ export function BadgeFilter() {
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align="end"
-          className="w-48 overflow-y-auto rounded-xl shadow-lg border border-border/60"
+          className="w-48 overflow-y-auto rounded-xl shadow-lg border border-border/60 bg-card text-card-foreground"
         >
           <DropdownMenuLabel className="text-xs font-bold text-muted-foreground">
             Filter by Tags

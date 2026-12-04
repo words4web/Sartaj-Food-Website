@@ -57,7 +57,7 @@ export function ManufacturerFilter() {
           <Button
             variant="outline"
             size="sm"
-            className="rounded-xl border-border/80 hover:bg-muted/50 gap-2 font-medium"
+            className="rounded-xl border-border/80 bg-card text-card-foreground hover:bg-muted/50 gap-2 font-medium"
           >
             <SlidersHorizontal className="h-4 w-4 text-muted-foreground" />
             <span>{t("products.brands") || "Brands"}</span>
@@ -71,7 +71,7 @@ export function ManufacturerFilter() {
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align="end"
-          className="w-56 max-h-72 overflow-y-auto rounded-xl shadow-lg border border-border/60"
+          className="w-56 max-h-72 overflow-y-auto rounded-xl shadow-lg border border-border/60 bg-card text-card-foreground"
         >
           <DropdownMenuLabel className="text-xs font-bold text-muted-foreground">
             Filter by Brands

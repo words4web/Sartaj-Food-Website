@@ -49,7 +49,6 @@ export const CategoryCard = memo(function CategoryCard({
           : "border-border bg-card lg:hover:border-primary lg:hover:shadow-xl"
       }`}
     >
-      {/* Background Fill Hover Effect - Fast bottom fill, top empty using active theme primary */}
       <div className="absolute inset-0 bg-primary rounded-full scale-y-0 lg:group-hover:scale-y-100 origin-bottom transition-transform duration-200 ease-out -z-10" />
 
       <div
