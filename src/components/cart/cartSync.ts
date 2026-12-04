@@ -47,6 +47,7 @@ async function syncCartFromServer(dispatch: ReturnType<typeof useDispatch>, quer
     if (queryClient) {
       queryClient.setQueryData(["cart"], cartData);
       queryClient.invalidateQueries({ queryKey: ["order", "checkout-summary"] });
+      queryClient.invalidateQueries({ queryKey: ["public-coupons"] });
     }
   } catch (err) {
     // Ignore Axios cancellation and other errors

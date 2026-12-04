@@ -46,7 +46,16 @@ export function Header() {
         }`}
       >
         <div className="relative z-40 max-w-7xl mx-auto pl-1 pr-2 sm:px-4 py-3 grid grid-cols-[auto_1fr_auto] gap-x-2 sm:gap-x-4 gap-y-3 items-center">
-          <Link href={ROUTES.HOME} className="flex items-center min-w-fit col-start-1">
+          <Link href={ROUTES.HOME} className="relative flex items-center min-w-fit col-start-1">
+            <svg
+              viewBox="0 0 64 64"
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-[21px] -right-[17px] h-12 w-10 rotate-[28deg] drop-shadow-sm z-10"
+            >
+              <path d="M12 42 C14 20, 32 10, 50 18 C44 26, 46 34, 48 42 Z" fill="#dc2626" />
+              <circle cx="51" cy="19" r="6" fill="#ffffff" />
+              <rect x="8" y="38" width="44" height="10" rx="5" fill="#ffffff" />
+            </svg>
             <img
               src="/sartaj_logo.svg"
               alt="Sartaj Foods Logo"
