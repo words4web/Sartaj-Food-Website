@@ -130,10 +130,10 @@ export function ProductInfo({
               <span className="text-4xl font-extrabold text-foreground tracking-tight">
                 ¥{price?.toLocaleString()}
               </span>
-              <span className="text-base text-muted-foreground/70 line-through font-medium">
+              <span className="text-base text-foreground line-through font-medium">
                 ¥{originalPrice?.toLocaleString()}
               </span>
-              <span className="bg-red-500/10 text-red-600 dark:bg-red-500/20 dark:text-red-400 text-xs font-extrabold px-2.5 py-1 rounded-full tracking-wider uppercase animate-pulse">
+              <span className="bg-red-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-full tracking-wider uppercase animate-pulse">
                 {discountPercent}% OFF
               </span>
             </div>

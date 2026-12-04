@@ -176,6 +176,7 @@ export interface FilterControlsProps {
   productsLength: number;
   hasActiveFilters: boolean;
   locale: string;
+  categoriesList?: ICategory[];
 }
 
 export interface ProductGridProps {
