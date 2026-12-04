@@ -157,7 +157,7 @@ export function SearchBar({ className, isMobile = false }: SearchBarProps) {
               "w-full pl-4 pr-20 py-2 rounded-lg text-sm transition-all focus:outline-none",
               isRtc
                 ? "bg-slate-900/80 text-white placeholder:text-[#BFC0C0]/70 border border-[#BFC0C0]/40 focus:border-[#12A14A] focus:ring-2 focus:ring-[#12A14A]/40 shadow-inner"
-                : "border border-border text-foreground focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                : "border border-border text-foreground focus:ring-2 focus:ring-blue-500 focus:border-transparent",
             )}
           />
           {searchValue && (
@@ -170,14 +170,21 @@ export function SearchBar({ className, isMobile = false }: SearchBarProps) {
             </button>
           )}
           <button type="submit" className="absolute right-3 top-2.5 cursor-pointer z-10">
-            <Search className={cn("h-5 w-5 transition-colors", isRtc ? "text-[#12A14A] hover:text-[#0e823b]" : "text-muted-foreground hover:text-primary")} />
+            <Search
+              className={cn(
+                "h-5 w-5 transition-colors",
+                isRtc
+                  ? "text-[#12A14A] hover:text-[#0e823b]"
+                  : "text-muted-foreground hover:text-primary",
+              )}
+            />
           </button>
         </div>
       </form>
 
       {/* Recent Searches Dropdown */}
       {isFocused && recentSearches?.length > 0 && !searchValue && (
-        <div className="absolute left-0 right-0 mt-1.5 bg-popover border border-border rounded-lg shadow-xl z-[999] overflow-hidden divide-y divide-border animate-in fade-in slide-in-from-top-1 duration-150">
+        <div className="absolute left-0 right-0 mt-1.5 bg-card text-card-foreground border border-border rounded-lg shadow-xl z-[999] overflow-hidden divide-y divide-border animate-in fade-in slide-in-from-top-1 duration-150">
           <div className="px-3 py-2 text-xs font-semibold text-muted-foreground flex justify-between items-center bg-muted/40">
             <span>{t("common.recentSearches")}</span>
             <button
@@ -190,7 +197,7 @@ export function SearchBar({ className, isMobile = false }: SearchBarProps) {
             </button>
           </div>
           <div className="py-1">
-            {recentSearches.map((query) => (
+            {recentSearches?.map((query) => (
               <button
                 key={query}
                 type="button"
