@@ -1,4 +1,5 @@
 import { BlogPostData } from "@/types/blog.types";
+import { whatIsKasuriMethiPost } from "./what-is-kasuri-methi";
 import { whatIsHingPost } from "./what-is-hing-asafoetida";
 import { howToRoastBesanPost } from "./how-to-roast-besan-in-ghee";
 import { kheerRecipesForFestivalsPost } from "./kheer-recipes-for-festivals";
@@ -12,6 +13,7 @@ import { bestIndianSnacksPost } from "./best-indian-snacks";
 import { indianLentilsPost } from "./indian-lentils-guide";
 
 export const allBlogPosts: BlogPostData[] = [
+  whatIsKasuriMethiPost,
   whatIsHingPost,
   howToRoastBesanPost,
   kheerRecipesForFestivalsPost,
