@@ -44,7 +44,7 @@ export function LoyaltyFloatingBubble() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end max-w-[calc(100vw-2rem)]">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end max-w-[calc(100vw-2rem)] pointer-events-none">
       <div
         className={`w-[calc(100vw-2rem)] sm:w-72 bg-card border border-amber-500/20 rounded-2xl shadow-xl p-4 relative overflow-hidden transition-all duration-200 origin-bottom-right ${
           isOpen
