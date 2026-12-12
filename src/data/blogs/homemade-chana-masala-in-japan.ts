@@ -190,6 +190,6 @@ export const homemadeChanaMasalaPost: BlogPostData = {
   ],
   cta: {
     label: "Shop Spices & Chickpeas Online",
-    href: "https://www.sartajfoods.jp/products?category=spices",
+    href: "https://www.sartajfoods.jp/products?category=spice",
   },
 };
