@@ -181,6 +181,12 @@ export default function CheckoutPage() {
     applyBirthdayDiscount,
   });
 
+  useEffect(() => {
+    if (summary && summary?.totalAmount <= 0 && selectedPaymentMethod === "paypal") {
+      setSelectedPaymentMethod("");
+    }
+  }, [summary, selectedPaymentMethod]);
+
   const handleApplyCoupon = (code: string) => {
     setAppliedCoupon(code);
     toast.success(t("couponApplied") || "Coupon code applied.");
@@ -390,6 +396,7 @@ export default function CheckoutPage() {
               selectedPaymentMethod={selectedPaymentMethod}
               onSelectPaymentMethod={handleSelectPaymentMethod}
               hasError={paymentError}
+              isZeroTotal={!!summary && summary?.totalAmount <= 0}
             />
             <CheckoutWalletSelection
               applyWallet={applyWallet}
