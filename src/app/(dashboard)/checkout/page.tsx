@@ -44,7 +44,7 @@ export default function CheckoutPage() {
   const t = useTranslations("checkout");
   const tCommon = useTranslations("common");
   const queryClient = useQueryClient();
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
   const { trackPurchase, prepareRedirectPurchase, trackRedirectPurchase, clearRedirectPurchase } =
     useOrderTracking();
 
@@ -252,11 +252,17 @@ export default function CheckoutPage() {
           queryClient.invalidateQueries({ queryKey: ["products"] });
           queryClient.invalidateQueries({ queryKey: ["notifications"] });
 
+          const selectedAddress = addresses?.find((a) => a?._id === selectedAddressId);
+          const customerData = {
+            email: user?.email,
+            phone_number: selectedAddress?.phone || user?.mobileNumber,
+          };
+
           if (data?.approvalUrl) {
-            prepareRedirectPurchase(data, summary, cart?.items);
+            prepareRedirectPurchase(data, summary, cart?.items, customerData);
             window.location.replace(data?.approvalUrl);
           } else {
-            trackPurchase(data, summary, cart?.items);
+            trackPurchase(data, summary, cart?.items, customerData);
             setCreatedOrderId(data?.orderId || data?._id || "N/A");
             setDbOrderId(data?._id || "");
             setOverlayState(CheckoutStatus.SUCCESS);
