@@ -1,5 +1,10 @@
 import { useCallback } from "react";
 
+interface CustomerTrackingData {
+  email?: string;
+  phone_number?: string;
+}
+
 function buildGtmItems(items: any[]): any[] {
   return (items ?? []).map((item: any) => {
     const productInfo = item?.productSnapshot ?? item?.product ?? {};
@@ -12,6 +17,35 @@ function buildGtmItems(items: any[]): any[] {
       quantity: item?.quantity ?? 1,
     };
   });
+}
+
+function buildPurchasePayload(
+  transactionId: string,
+  orderData: any,
+  summaryData?: any,
+  fallbackItems?: any[],
+  customerData?: CustomerTrackingData,
+) {
+  const email = customerData?.email ?? orderData?.customerEmail ?? orderData?.user?.email;
+  const phone =
+    customerData?.phone_number ??
+    orderData?.shippingAddress?.phone ??
+    orderData?.user?.mobileNumber;
+
+  const customer: CustomerTrackingData = {};
+  if (email) customer.email = email;
+  if (phone) customer.phone_number = phone;
+
+  return {
+    event: "purchase",
+    ecommerce: {
+      transaction_id: transactionId,
+      value: orderData?.totalAmount ?? summaryData?.totalAmount ?? 0,
+      currency: "JPY",
+      items: buildGtmItems(orderData?.items ?? fallbackItems ?? []),
+    },
+    ...(Object.keys(customer).length > 0 ? { customer } : {}),
+  };
 }
 
 export const useOrderTracking = () => {
@@ -41,7 +75,12 @@ export const useOrderTracking = () => {
   }, []);
 
   const trackPurchase = useCallback(
-    (orderData: any, summaryData?: any, fallbackItems?: any[]) => {
+    (
+      orderData: any,
+      summaryData?: any,
+      fallbackItems?: any[],
+      customerData?: CustomerTrackingData,
+    ) => {
       try {
         const transactionId = orderData?.orderId ?? orderData?._id;
         if (!transactionId) {
@@ -56,15 +95,13 @@ export const useOrderTracking = () => {
           return;
         }
 
-        const purchasePayload = {
-          event: "purchase",
-          ecommerce: {
-            transaction_id: transactionId,
-            value: orderData?.totalAmount ?? summaryData?.totalAmount ?? 0,
-            currency: "JPY",
-            items: buildGtmItems(orderData?.items ?? fallbackItems ?? []),
-          },
-        };
+        const purchasePayload = buildPurchasePayload(
+          transactionId,
+          orderData,
+          summaryData,
+          fallbackItems,
+          customerData,
+        );
 
         (window as any).dataLayer = (window as any)?.dataLayer || [];
         (window as any)?.dataLayer.push(purchasePayload);
@@ -77,7 +114,12 @@ export const useOrderTracking = () => {
   );
 
   const prepareRedirectPurchase = useCallback(
-    (orderData: any, summaryData?: any, fallbackItems?: any[]) => {
+    (
+      orderData: any,
+      summaryData?: any,
+      fallbackItems?: any[],
+      customerData?: CustomerTrackingData,
+    ) => {
       try {
         const transactionId = orderData?.orderId ?? orderData?._id;
         if (!transactionId) {
@@ -85,15 +127,13 @@ export const useOrderTracking = () => {
           return;
         }
 
-        const purchasePayload = {
-          event: "purchase",
-          ecommerce: {
-            transaction_id: transactionId,
-            value: orderData?.totalAmount ?? summaryData?.totalAmount ?? 0,
-            currency: "JPY",
-            items: buildGtmItems(orderData?.items ?? fallbackItems ?? []),
-          },
-        };
+        const purchasePayload = buildPurchasePayload(
+          transactionId,
+          orderData,
+          summaryData,
+          fallbackItems,
+          customerData,
+        );
 
         sessionStorage.setItem("pending_purchase_tracking", JSON.stringify(purchasePayload));
       } catch (e) {
