@@ -14,6 +14,7 @@ export interface CheckoutPaymentMethodProps {
   selectedPaymentMethod: string;
   onSelectPaymentMethod: (method: string) => void;
   hasError?: boolean;
+  isZeroTotal?: boolean;
 }
 
 export interface CheckoutWalletSelectionProps {
