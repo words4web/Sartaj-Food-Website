@@ -12,6 +12,7 @@ export function CheckoutPaymentMethod({
   selectedPaymentMethod,
   onSelectPaymentMethod,
   hasError = false,
+  isZeroTotal = false,
 }: CheckoutPaymentMethodProps) {
   const t = useTranslations("checkout");
   const tCommon = useTranslations("common");
@@ -106,23 +107,28 @@ export function CheckoutPaymentMethod({
           <div className="py-4 space-y-3">
             {PAYMENT_METHODS?.map((method) => {
               const isSelected = selectedPaymentMethod === method?.id;
+              const isDisabled = isZeroTotal && method?.id === "paypal";
 
               return (
                 <div
                   key={method?.id}
-                  onClick={() => handleSelectMethod(method?.id)}
-                  className={`border rounded-xl p-4 flex items-center gap-4 cursor-pointer transition-all duration-200 select-none ${
-                    isSelected
-                      ? "border-primary bg-primary/[0.02] ring-1 ring-primary shadow-xs"
-                      : "border-border/60 hover:border-muted-foreground/25 hover:shadow-xs bg-card"
+                  onClick={() => !isDisabled && handleSelectMethod(method?.id)}
+                  aria-disabled={isDisabled}
+                  className={`border rounded-xl p-4 flex items-center gap-4 transition-all duration-200 select-none ${
+                    isDisabled
+                      ? "border-border/40 bg-muted/40 opacity-50 cursor-not-allowed"
+                      : isSelected
+                        ? "border-primary bg-primary/[0.02] ring-1 ring-primary shadow-xs cursor-pointer"
+                        : "border-border/60 hover:border-muted-foreground/25 hover:shadow-xs bg-card cursor-pointer"
                   }`}
                 >
                   <input
                     type="radio"
                     name="popupPaymentMethod"
                     checked={isSelected}
+                    disabled={isDisabled}
                     readOnly
-                    className="h-4 w-4 cursor-pointer accent-primary shrink-0"
+                    className="h-4 w-4 accent-primary shrink-0 disabled:cursor-not-allowed cursor-pointer"
                   />
                   <div className="flex items-center gap-3 flex-1">
                     <span className="text-2xl leading-none shrink-0">{method?.icon}</span>
@@ -131,7 +137,9 @@ export function CheckoutPaymentMethod({
                         {t(method?.labelKey) || method?.labelKey}
                       </span>
                       <span className="text-muted-foreground text-[10px] mt-1.5 leading-tight font-medium">
-                        {t(method?.descKey) || method?.descKey}
+                        {isDisabled
+                          ? "Not available for ¥0 orders"
+                          : t(method?.descKey) || method?.descKey}
                       </span>
                     </div>
                   </div>
